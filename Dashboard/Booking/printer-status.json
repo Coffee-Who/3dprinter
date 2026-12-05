@@ -14,7 +14,7 @@
     "volume_ml": null,
     "time_left": "-",
     "last_pinged": "2026-03-18T04:26:59.914487-04:00",
-    "updated_at": "2026-12-05T00:11:00Z",
+    "updated_at": "2026-12-05T07:35:59Z",
     "last_completed_print": {
       "guid": "7bd7c604-a011-4eba-a73a-a5a9374b0292",
       "material": "Flexible 80A V1",
@@ -47,8 +47,8 @@
     "layer_total": 0,
     "volume_ml": null,
     "time_left": "-",
-    "last_pinged": "2026-12-04T19:08:30.544127-05:00",
-    "updated_at": "2026-12-05T00:11:00Z",
+    "last_pinged": "2026-12-05T02:33:14.501171-05:00",
+    "updated_at": "2026-12-05T07:35:59Z",
     "last_completed_print": {
       "guid": "e816ada1-a1fe-485c-a4f4-e0878e4ebccd",
       "material": "Grey V4",
@@ -91,7 +91,7 @@
     "volume_ml": null,
     "time_left": "-",
     "last_pinged": "2026-02-10T03:27:54.064854-05:00",
-    "updated_at": "2026-12-05T00:11:00Z",
+    "updated_at": "2026-12-05T07:35:59Z",
     "last_completed_print": {
       "guid": "6143c037-4268-4f29-8068-65492806ed60",
       "material": "Grey V5",
@@ -114,8 +114,8 @@
     "layer_total": 0,
     "volume_ml": null,
     "time_left": "-",
-    "last_pinged": "2026-12-04T19:08:40.513318-05:00",
-    "updated_at": "2026-12-05T00:11:00Z",
+    "last_pinged": "2026-12-05T02:33:06.553335-05:00",
+    "updated_at": "2026-12-05T07:35:59Z",
     "last_completed_print": {
       "guid": "56785817-478a-489a-b19b-2465bffb1cc4",
       "material": "Nylon 12",
@@ -148,8 +148,8 @@
     "layer_total": 0,
     "volume_ml": null,
     "time_left": "-",
-    "last_pinged": "2026-12-04T19:08:35.570912-05:00",
-    "updated_at": "2026-12-05T00:11:00Z",
+    "last_pinged": "2026-12-05T02:33:12.731106-05:00",
+    "updated_at": "2026-12-05T07:35:59Z",
     "last_completed_print": {
       "guid": "8cacb365-4789-4130-a813-ef8d1134a484",
       "material": "Grey V5",
@@ -182,8 +182,8 @@
     "layer_total": 1485,
     "volume_ml": 95.5895227572421,
     "time_left": "6h 28m",
-    "last_pinged": "2026-12-04T19:08:36.733839-05:00",
-    "updated_at": "2026-12-05T00:11:00Z",
+    "last_pinged": "2026-12-05T02:33:07.989448-05:00",
+    "updated_at": "2026-12-05T07:35:59Z",
     "last_completed_print": {
       "guid": "1dfd9e19-2d83-449b-a5f4-d6d86add88e7",
       "material": "Flexible 80A V2",
@@ -199,15 +199,15 @@
     "status": "IDLE",
     "print_name": "",
     "material": "FLTO1001",
-    "material_level": 40.0,
+    "material_level": 50.0,
     "cartridges": [
       {
         "slot": "SINGLE",
         "material": "FLTO1001",
         "initial_ml": 1000.0,
-        "dispensed_ml": 600.0,
-        "remaining_ml": 400.0,
-        "remaining_pct": 40.0,
+        "dispensed_ml": 500.0,
+        "remaining_ml": 500.0,
+        "remaining_pct": 50.0,
         "is_empty": false
       }
     ],
@@ -216,8 +216,8 @@
     "layer_total": 0,
     "volume_ml": null,
     "time_left": "-",
-    "last_pinged": "2026-12-04T19:08:25.118563-05:00",
-    "updated_at": "2026-12-05T00:11:00Z",
+    "last_pinged": "2026-12-05T02:33:11.186911-05:00",
+    "updated_at": "2026-12-05T07:35:59Z",
     "last_completed_print": {
       "guid": "06cbcdc5-1bb4-4ea2-b273-1674d66a6657",
       "material": "Tough 1000 V1",

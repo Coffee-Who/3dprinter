@@ -24,7 +24,7 @@
     "volume_ml": null,
     "time_left": "-",
     "last_pinged": "2026-12-17T08:29:59.345294-05:00",
-    "updated_at": "2026-12-17T18:27:58Z",
+    "updated_at": "2026-12-17T22:22:46Z",
     "last_completed_print": {
       "guid": "80a21a57-56ac-4f46-a1d6-2cd123e0180f",
       "material": "Rigid 4000 V1",
@@ -48,7 +48,7 @@
     "volume_ml": null,
     "time_left": "-",
     "last_pinged": "2026-03-18T04:26:59.914487-04:00",
-    "updated_at": "2026-12-17T18:27:58Z",
+    "updated_at": "2026-12-17T22:22:46Z",
     "last_completed_print": {
       "guid": "7bd7c604-a011-4eba-a73a-a5a9374b0292",
       "material": "Flexible 80A V1",
@@ -72,7 +72,7 @@
     "volume_ml": null,
     "time_left": "-",
     "last_pinged": "2026-12-17T06:59:49.365668-05:00",
-    "updated_at": "2026-12-17T18:27:58Z",
+    "updated_at": "2026-12-17T22:22:46Z",
     "last_completed_print": {
       "guid": "8be45718-7480-41aa-9e08-2e8930e5c75c",
       "material": "Nylon 12",
@@ -96,7 +96,7 @@
     "volume_ml": null,
     "time_left": "-",
     "last_pinged": "2026-12-17T06:59:59.463712-05:00",
-    "updated_at": "2026-12-17T18:27:58Z",
+    "updated_at": "2026-12-17T22:22:46Z",
     "last_completed_print": {
       "guid": "4acd2426-3124-4c87-8f44-151930d8a3f7",
       "material": "Rigid 4000 V1",
@@ -130,7 +130,7 @@
     "volume_ml": null,
     "time_left": "-",
     "last_pinged": "2026-12-17T08:59:48.107769-05:00",
-    "updated_at": "2026-12-17T18:27:58Z",
+    "updated_at": "2026-12-17T22:22:46Z",
     "last_completed_print": {
       "guid": "46b0b1f6-96d8-4719-acac-1427dded6680",
       "material": "Flexible 80A V2",
@@ -154,7 +154,7 @@
     "volume_ml": null,
     "time_left": "-",
     "last_pinged": "2026-12-17T08:59:45.406050-05:00",
-    "updated_at": "2026-12-17T18:27:58Z",
+    "updated_at": "2026-12-17T22:22:46Z",
     "last_completed_print": {
       "guid": "7f5c1f8c-b24e-426a-9d1c-e95a290ea017",
       "material": "Tough 1500 V2",
@@ -197,7 +197,7 @@
     "volume_ml": null,
     "time_left": "-",
     "last_pinged": "2026-12-17T08:59:55.897178-05:00",
-    "updated_at": "2026-12-17T18:27:58Z",
+    "updated_at": "2026-12-17T22:22:46Z",
     "last_completed_print": {
       "guid": "e9a04bb3-6818-4d0e-85e8-9980fcfd5d8c",
       "material": "Black V5",

@@ -13,8 +13,8 @@
     "layer_total": 0,
     "volume_ml": null,
     "time_left": "-",
-    "last_pinged": "2026-12-22T19:58:55.435063-05:00",
-    "updated_at": "2026-12-23T01:01:56Z",
+    "last_pinged": "2026-12-23T01:53:38.450676-05:00",
+    "updated_at": "2026-12-23T06:56:37Z",
     "last_completed_print": {
       "guid": "6bc56733-31f7-4bdb-be97-1bc00fb2ba3b",
       "material": "Rigid 4000 V1",
@@ -38,7 +38,7 @@
     "volume_ml": null,
     "time_left": "-",
     "last_pinged": "2026-03-18T04:26:59.914487-04:00",
-    "updated_at": "2026-12-23T01:01:56Z",
+    "updated_at": "2026-12-23T06:56:37Z",
     "last_completed_print": {
       "guid": "7bd7c604-a011-4eba-a73a-a5a9374b0292",
       "material": "Flexible 80A V1",
@@ -61,48 +61,14 @@
     "layer_total": 0,
     "volume_ml": null,
     "time_left": "-",
-    "last_pinged": "2026-12-22T19:58:53.520153-05:00",
-    "updated_at": "2026-12-23T01:01:56Z",
+    "last_pinged": "2026-12-23T01:53:35.108793-05:00",
+    "updated_at": "2026-12-23T06:56:37Z",
     "last_completed_print": {
       "guid": "0c096c5d-c396-4cab-9500-7a3bff40f84b",
       "material": "Nylon 12",
       "volume_ml": 76.23647644170222,
       "status": "FINISHED",
       "finished": "2026-12-21T06:57:59-05:00"
-    }
-  },
-  {
-    "serial": "Form4L-JasperGosling",
-    "alias": "JasperGosling",
-    "machine_type": "FRML-4-0",
-    "status": "IDLE",
-    "print_name": "華晶1221",
-    "material": "FLRGWH01",
-    "material_level": 50.0,
-    "cartridges": [
-      {
-        "slot": "FRONT",
-        "material": "FLRGWH01",
-        "initial_ml": 1000.0,
-        "dispensed_ml": 500.0,
-        "remaining_ml": 500.0,
-        "remaining_pct": 50.0,
-        "is_empty": false
-      }
-    ],
-    "progress": 2.4,
-    "layer_now": 20,
-    "layer_total": 834,
-    "volume_ml": 72.41052076626373,
-    "time_left": "2h 25m",
-    "last_pinged": "2026-12-22T19:59:08.650245-05:00",
-    "updated_at": "2026-12-23T01:01:56Z",
-    "last_completed_print": {
-      "guid": "ab4539d5-33ba-45ca-a2ea-c83beb1dc027",
-      "material": "Rigid 4000 V1",
-      "volume_ml": 72.41052076626373,
-      "status": "FINISHED",
-      "finished": "1969-12-31T19:00:00.001000-05:00"
     }
   },
   {
@@ -129,8 +95,8 @@
     "layer_total": 0,
     "volume_ml": null,
     "time_left": "-",
-    "last_pinged": "2026-12-22T19:58:58.659299-05:00",
-    "updated_at": "2026-12-23T01:01:56Z",
+    "last_pinged": "2026-12-23T01:53:31.525358-05:00",
+    "updated_at": "2026-12-23T06:56:37Z",
     "last_completed_print": {
       "guid": "27c2f78f-9020-4cba-8044-e21e3f2200a0",
       "material": "Tough 2000 V2",
@@ -163,14 +129,14 @@
     "layer_total": 0,
     "volume_ml": null,
     "time_left": "-",
-    "last_pinged": "2026-12-22T19:59:11.262606-05:00",
-    "updated_at": "2026-12-23T01:01:56Z",
+    "last_pinged": "2026-12-23T01:53:47.778779-05:00",
+    "updated_at": "2026-12-23T06:56:37Z",
     "last_completed_print": {
-      "guid": "6eb593ee-1a67-47c4-aaff-65ae79af0032",
+      "guid": "7f39dbf9-75b4-4ca5-94cf-b45a429d433f",
       "material": "Clear V5",
-      "volume_ml": 1.010348115196218,
+      "volume_ml": 5.483799693914724,
       "status": "FINISHED",
-      "finished": "2026-12-22T04:01:41.483000-05:00"
+      "finished": "2026-12-23T01:39:02.280000-05:00"
     }
   },
   {
@@ -206,14 +172,48 @@
     "layer_total": 0,
     "volume_ml": null,
     "time_left": "-",
-    "last_pinged": "2026-12-22T19:59:09.921904-05:00",
-    "updated_at": "2026-12-23T01:01:56Z",
+    "last_pinged": "2026-12-23T01:53:47.747381-05:00",
+    "updated_at": "2026-12-23T06:56:37Z",
     "last_completed_print": {
       "guid": "e9a04bb3-6818-4d0e-85e8-9980fcfd5d8c",
       "material": "Black V5",
       "volume_ml": 58.70968258018958,
       "status": "FINISHED",
       "finished": "2026-12-14T10:26:59.398000-05:00"
+    }
+  },
+  {
+    "serial": "Form4L-JasperGosling",
+    "alias": "JasperGosling",
+    "machine_type": "FRML-4-0",
+    "status": "PRIMED",
+    "print_name": "",
+    "material": "FLGPWH05",
+    "material_level": 50.0,
+    "cartridges": [
+      {
+        "slot": "FRONT",
+        "material": "FLGPWH05",
+        "initial_ml": 1000.0,
+        "dispensed_ml": 500.0,
+        "remaining_ml": 500.0,
+        "remaining_pct": 50.0,
+        "is_empty": false
+      }
+    ],
+    "progress": 0,
+    "layer_now": 0,
+    "layer_total": 0,
+    "volume_ml": null,
+    "time_left": "-",
+    "last_pinged": "2026-12-23T01:53:39.324227-05:00",
+    "updated_at": "2026-12-23T06:56:37Z",
+    "last_completed_print": {
+      "guid": "2e0c0781-0fb5-4122-84de-87aba162cb2e",
+      "material": "White V5",
+      "volume_ml": 126.67577485895843,
+      "status": "FINISHED",
+      "finished": "2026-12-22T23:56:12.806000-05:00"
     }
   }
 ]

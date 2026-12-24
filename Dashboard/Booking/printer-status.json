@@ -13,8 +13,8 @@
     "layer_total": 0,
     "volume_ml": null,
     "time_left": "-",
-    "last_pinged": "2026-12-23T19:08:59.373749-05:00",
-    "updated_at": "2026-12-24T00:12:12Z",
+    "last_pinged": "2026-12-24T00:55:42.293175-05:00",
+    "updated_at": "2026-12-24T05:58:39Z",
     "last_completed_print": {
       "guid": "6bc56733-31f7-4bdb-be97-1bc00fb2ba3b",
       "material": "Rigid 4000 V1",
@@ -38,7 +38,7 @@
     "volume_ml": null,
     "time_left": "-",
     "last_pinged": "2026-03-18T04:26:59.914487-04:00",
-    "updated_at": "2026-12-24T00:12:12Z",
+    "updated_at": "2026-12-24T05:58:39Z",
     "last_completed_print": {
       "guid": "7bd7c604-a011-4eba-a73a-a5a9374b0292",
       "material": "Flexible 80A V1",
@@ -61,8 +61,8 @@
     "layer_total": 0,
     "volume_ml": null,
     "time_left": "-",
-    "last_pinged": "2026-12-23T19:09:01.241271-05:00",
-    "updated_at": "2026-12-24T00:12:12Z",
+    "last_pinged": "2026-12-24T00:55:49.859030-05:00",
+    "updated_at": "2026-12-24T05:58:39Z",
     "last_completed_print": {
       "guid": "0c096c5d-c396-4cab-9500-7a3bff40f84b",
       "material": "Nylon 12",
@@ -95,8 +95,8 @@
     "layer_total": 0,
     "volume_ml": null,
     "time_left": "-",
-    "last_pinged": "2026-12-23T19:09:04.524915-05:00",
-    "updated_at": "2026-12-24T00:12:12Z",
+    "last_pinged": "2026-12-24T00:55:47.640165-05:00",
+    "updated_at": "2026-12-24T05:58:39Z",
     "last_completed_print": {
       "guid": "27c2f78f-9020-4cba-8044-e21e3f2200a0",
       "material": "Tough 2000 V2",
@@ -129,8 +129,8 @@
     "layer_total": 0,
     "volume_ml": null,
     "time_left": "-",
-    "last_pinged": "2026-12-23T19:09:04.968847-05:00",
-    "updated_at": "2026-12-24T00:12:12Z",
+    "last_pinged": "2026-12-24T00:55:48.127387-05:00",
+    "updated_at": "2026-12-24T05:58:39Z",
     "last_completed_print": {
       "guid": "7f39dbf9-75b4-4ca5-94cf-b45a429d433f",
       "material": "Clear V5",
@@ -143,7 +143,7 @@
     "serial": "Form4L-AdroitSauropod",
     "alias": "AdroitSauropod",
     "machine_type": "FRML-4-0",
-    "status": "PRIMED",
+    "status": "CHECK_PRINTER",
     "print_name": "",
     "material": "FLGPBK05",
     "material_level": 100.0,
@@ -172,14 +172,14 @@
     "layer_total": 0,
     "volume_ml": null,
     "time_left": "-",
-    "last_pinged": "2026-12-23T19:09:00.996110-05:00",
-    "updated_at": "2026-12-24T00:12:12Z",
+    "last_pinged": "2026-12-24T00:55:57.052575-05:00",
+    "updated_at": "2026-12-24T05:58:39Z",
     "last_completed_print": {
-      "guid": "e9a04bb3-6818-4d0e-85e8-9980fcfd5d8c",
+      "guid": "b4648a3e-620c-42a3-93b2-d3492a057239",
       "material": "Black V5",
-      "volume_ml": 58.70968258018958,
+      "volume_ml": 10.573625988972218,
       "status": "FINISHED",
-      "finished": "2026-12-14T10:26:59.398000-05:00"
+      "finished": "2026-12-23T20:32:16.122000-05:00"
     }
   },
   {
@@ -206,8 +206,8 @@
     "layer_total": 0,
     "volume_ml": null,
     "time_left": "-",
-    "last_pinged": "2026-12-23T19:09:01.900553-05:00",
-    "updated_at": "2026-12-24T00:12:12Z",
+    "last_pinged": "2026-12-24T00:55:42.600194-05:00",
+    "updated_at": "2026-12-24T05:58:39Z",
     "last_completed_print": {
       "guid": "2e0c0781-0fb5-4122-84de-87aba162cb2e",
       "material": "White V5",

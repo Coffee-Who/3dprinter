@@ -14,7 +14,7 @@
     "volume_ml": null,
     "time_left": "-",
     "last_pinged": "2026-03-18T04:26:59.914487-04:00",
-    "updated_at": "2026-12-24T19:25:27Z",
+    "updated_at": "2026-12-24T23:39:57Z",
     "last_completed_print": {
       "guid": "7bd7c604-a011-4eba-a73a-a5a9374b0292",
       "material": "Flexible 80A V1",
@@ -27,18 +27,18 @@
     "serial": "CreativeDragon",
     "alias": "FORM-3-2",
     "machine_type": "FORM-3-2",
-    "status": "UNKNOWN",
+    "status": "IDLE",
     "print_name": "",
     "material": "FLRGWH01",
-    "material_level": 16.4,
+    "material_level": -17.1,
     "cartridges": [
       {
         "slot": "SINGLE",
         "material": "FLRGWH01",
         "initial_ml": 1000.0,
-        "dispensed_ml": 835.9,
-        "remaining_ml": 164.1,
-        "remaining_pct": 16.4,
+        "dispensed_ml": 1171.4,
+        "remaining_ml": -171.4,
+        "remaining_pct": -17.1,
         "is_empty": false
       }
     ],
@@ -47,14 +47,14 @@
     "layer_total": 0,
     "volume_ml": null,
     "time_left": "-",
-    "last_pinged": "2026-12-24T08:29:40.810744-05:00",
-    "updated_at": "2026-12-24T19:25:27Z",
+    "last_pinged": "2026-12-24T18:37:23.936968-05:00",
+    "updated_at": "2026-12-24T23:39:57Z",
     "last_completed_print": {
-      "guid": "6bc56733-31f7-4bdb-be97-1bc00fb2ba3b",
+      "guid": "a395bfb2-c4df-4a0e-97c7-58a119bcbf1a",
       "material": "Rigid 4000 V1",
       "volume_ml": 452.7258622940727,
       "status": "FINISHED",
-      "finished": "2026-12-18T12:26:23-05:00"
+      "finished": "2026-12-24T17:39:57-05:00"
     }
   },
   {
@@ -72,7 +72,7 @@
     "volume_ml": null,
     "time_left": "-",
     "last_pinged": "2026-12-24T06:59:52.071330-05:00",
-    "updated_at": "2026-12-24T19:25:27Z",
+    "updated_at": "2026-12-24T23:39:57Z",
     "last_completed_print": {
       "guid": "0c096c5d-c396-4cab-9500-7a3bff40f84b",
       "material": "Nylon 12",
@@ -85,7 +85,7 @@
     "serial": "Form4-AluminumBowfin",
     "alias": "AluminumBowfin",
     "machine_type": "FORM-4-0",
-    "status": "UNKNOWN",
+    "status": "PRIMED",
     "print_name": "",
     "material": "FLTO2002",
     "material_level": 40.0,
@@ -105,8 +105,8 @@
     "layer_total": 0,
     "volume_ml": null,
     "time_left": "-",
-    "last_pinged": "2026-12-24T08:59:51.582990-05:00",
-    "updated_at": "2026-12-24T19:25:27Z",
+    "last_pinged": "2026-12-24T18:37:30.014492-05:00",
+    "updated_at": "2026-12-24T23:39:57Z",
     "last_completed_print": {
       "guid": "27c2f78f-9020-4cba-8044-e21e3f2200a0",
       "material": "Tough 2000 V2",
@@ -119,7 +119,7 @@
     "serial": "Form4-AbsorbedPuppy",
     "alias": "AbsorbedPuppy",
     "machine_type": "FORM-4-0",
-    "status": "UNKNOWN",
+    "status": "IDLE",
     "print_name": "",
     "material": "FLGPCL05",
     "material_level": 70.0,
@@ -139,8 +139,8 @@
     "layer_total": 0,
     "volume_ml": null,
     "time_left": "-",
-    "last_pinged": "2026-12-24T08:59:57.333853-05:00",
-    "updated_at": "2026-12-24T19:25:27Z",
+    "last_pinged": "2026-12-24T18:37:19.715593-05:00",
+    "updated_at": "2026-12-24T23:39:57Z",
     "last_completed_print": {
       "guid": "7f39dbf9-75b4-4ca5-94cf-b45a429d433f",
       "material": "Clear V5",
@@ -153,7 +153,7 @@
     "serial": "Form4L-AdroitSauropod",
     "alias": "AdroitSauropod",
     "machine_type": "FRML-4-0",
-    "status": "UNKNOWN",
+    "status": "CHECK_PRINTER",
     "print_name": "",
     "material": "FLGPBK05",
     "material_level": 100.0,
@@ -182,8 +182,8 @@
     "layer_total": 0,
     "volume_ml": null,
     "time_left": "-",
-    "last_pinged": "2026-12-24T08:59:52.225221-05:00",
-    "updated_at": "2026-12-24T19:25:27Z",
+    "last_pinged": "2026-12-24T18:37:31.780626-05:00",
+    "updated_at": "2026-12-24T23:39:57Z",
     "last_completed_print": {
       "guid": "b4648a3e-620c-42a3-93b2-d3492a057239",
       "material": "Black V5",
@@ -217,7 +217,7 @@
     "volume_ml": null,
     "time_left": "-",
     "last_pinged": "2026-12-24T06:59:57.540499-05:00",
-    "updated_at": "2026-12-24T19:25:27Z",
+    "updated_at": "2026-12-24T23:39:57Z",
     "last_completed_print": {
       "guid": "765c7f50-f26c-4606-a344-820fa8d80013",
       "material": "White V5",

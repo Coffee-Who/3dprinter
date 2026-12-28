@@ -45,6 +45,7 @@ textarea{flex:1;border:0;background:none;resize:none;height:44px;max-height:200p
 #msg{margin:8px 0 0;text-align:center;font-size:14px;color:var(--mut);background:var(--bg)}
 #setup input{display:block;width:100%;height:50px;border:0;border-radius:14px;background:var(--card);padding:0 16px;margin:6px 0 16px}
 #setup{margin-top:22px;max-width:520px}.big{height:48px;border:0;border-radius:24px;padding:0 28px;background:#0066cc;color:#fff}
+#mods label{display:block}#mods select{display:block;width:100%;max-width:none;height:50px;border-radius:14px;background:var(--card);padding:0 14px;margin:6px 0 16px}#mods p{margin:0 0 18px}
 #setup ol{padding-left:22px;margin:0 0 18px}a{color:var(--act)}
 [hidden]{display:none!important}
 </style>
@@ -52,8 +53,8 @@ textarea{flex:1;border:0;background:none;resize:none;height:44px;max-height:200p
 <body>
 <main>
 <section id="home"><div id="top"><h1 aria-live="polite">連線中</h1>
-<form id="setup" hidden><ol><li>到 <a href="https://openrouter.ai/settings/keys" target="_blank" rel="noopener noreferrer">openrouter.ai</a> 註冊、儲值小額</li><li>建立一把 key，順便設定花費上限</li><li>貼在下面，只會存在這台裝置</li></ol>
-<label>OpenRouter key<input id="ork" type="password" autocomplete="off"></label><label>每天最多花多少美元<input id="cap" inputmode="decimal" value="1"></label><button class="big">完成</button> <button type="button" class="link" id="cancel" hidden>取消</button><button type="button" class="link" id="wipe" hidden>清除這台裝置的資料</button><p class="m" id="note" role="alert"></p></form></div>
+<form id="setup" hidden><ol id="steps"><li>到 <a href="https://openrouter.ai/settings/keys" target="_blank" rel="noopener noreferrer">openrouter.ai</a> 註冊、儲值小額</li><li>建立一把 key，順便設定花費上限</li><li>貼在下面，只會存在這台裝置</li></ol>
+<div id="mods" hidden></div><label>OpenRouter key<input id="ork" type="password" autocomplete="off"></label><label>每天最多花多少美元<input id="cap" inputmode="decimal" value="1"></label><button class="big">完成</button> <button type="button" class="link" id="cancel" hidden>取消</button><button type="button" class="link" id="wipe" hidden>清除這台裝置的資料</button><p class="m" id="note" role="alert"></p></form></div>
 <div id="list" hidden></div></section>
 <section id="read" hidden><button class="link" id="back">返回</button><h2></h2><div id="chain"></div><div><button class="link" id="copy">複製答案</button><button class="link" id="stop">停止</button><button class="link" id="again">再試一次</button><button class="link" id="del">刪除</button></div><div id="old"></div></section>
 </main>
@@ -69,7 +70,9 @@ const SKIP=/[:~]|image|audio|live|tts|embed|batch|cyber|codex|search|oss|transcr
 const get=(k,d)=>{try{return JSON.parse(localStorage.getItem('aip:'+k))??d}catch(e){return d}};
 const set=(k,v)=>{try{localStorage.setItem('aip:'+k,JSON.stringify(v));return true}catch(e){return false}};
 const drop=k=>{try{localStorage.removeItem('aip:'+k)}catch(e){}};
-const T=new Map(),ctl=new Map();let models={},lock=null;
+const FAM={claude:/^anthropic\/claude-/,gpt:/^openai\/gpt-\d/,gemini:/^google\/gemini-/,muse:/^meta\/muse-/},NOT=/[:~]|image|audio|voice|live|tts|embed|batch|cyber|codex|search|oss|transcribe|deep-research|decisions|realtime/;
+const T=new Map(),ctl=new Map(),opts={};let models={},lock=null;
+const use=k=>get('pick',{})[k]||models[k],per=m=>(1000*m.pricing.prompt+1500*m.pricing.completion);
 for(const k in PICK)models[k]={id:PICK[k][1],name:PICK[k][1].split('/')[1]};
 try{for(const k of Object.keys(localStorage))if(k.startsWith('aip:t:')){const t=get(k.slice(4));if(t)T.set(t.id,t)}$('#text').value=localStorage.getItem('aip:draft')||''}catch(e){}
 addEventListener('storage',e=>{if(e.key?.startsWith('aip:t:')){const id=e.key.slice(6),t=get('t:'+id);t?T.set(id,t):T.delete(id)}});
@@ -77,7 +80,7 @@ const keep=t=>{t.beat=Date.now();if(set('t:'+t.id,t))return;for(const x of[...T.
 const live=t=>t.s==='run'||t.s==='wait';
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
 const spent=()=>{const x=get('spend',{});return x.d===today()?x.v:0};
-async function loadModels(){try{const d=(await(await fetch(API+'/models')).json()).data;for(const k in PICK){let b=null;for(const m of d){const o=m.pricing?.completion*1e6;if(PICK[k][0].test(m.id)&&!SKIP.test(m.id.split('/')[1])&&o>=3&&o<=16&&(!b||m.created>b.created))b=m}if(b)models[k]={id:b.id,name:b.name.split(': ').pop()}}}catch(e){}}
+async function loadModels(){try{const d=(await(await fetch(API+'/models')).json()).data;for(const k in PICK){let b=null;for(const m of d){const o=m.pricing?.completion*1e6;if(PICK[k][0].test(m.id)&&!SKIP.test(m.id.split('/')[1])&&o>=3&&o<=16&&(!b||m.created>b.created))b=m}if(b)models[k]={id:b.id,name:b.name.split(': ').pop()};opts[k]=d.filter(m=>FAM[k].test(m.id)&&!NOT.test(m.id.split('/')[1])&&(m.architecture?.output_modalities||['text']).join()==='text'&&m.pricing?.completion>0).sort((a,b)=>b.created-a.created).slice(0,14).map(m=>({id:m.id,name:m.name.split(': ').pop(),c:per(m)}))}}catch(e){}}
 const why=(c,m)=>{m=String(m||'').slice(0,200);if(/data policy|no endpoints/i.test(m))return'這個模型目前沒有「不拿資料去訓練」的供應商可用，所以沒有送出。';return{401:'OpenRouter key 不正確或已停用。',402:'OpenRouter 餘額不足，或這把 key 的上限用完了。',403:'OpenRouter 拒絕了這個要求：'+m,408:'等太久沒有回應。',429:'現在太多人使用，請等一下再試。'}[c]||`出錯了（${c}）：${m}`};
 const chainOf=t=>{const o=[];while(t&&!o.includes(t)){o.push(t);t=T.get(t.parent)}return o.reverse()};
 const fin=(t,s,err='')=>{t.s=s;t.err=err;t.t1=Date.now();ctl.delete(t.id);if(T.has(t.id))keep(t);awake()};
@@ -85,12 +88,12 @@ async function awake(){try{const on=[...ctl.keys()].length>0;if(on&&!lock&&docum
 async function run(t){
  const c=ctl.get(t.id);if(!c||c.signal.aborted)return fin(t,'stop');
  if(spent()>=get('cap',1))return fin(t,'fail',`今天已經用到上限 US$${get('cap',1)}，所以沒有送出。`);
- t.s='run';t.a='';t.model=models[t.ai].name;keep(t);
+ t.s='run';t.a='';const use1=use(t.ai);t.model=use1.name;keep(t);
  const msgs=[{role:'system',content:SYS}];for(const x of chainOf(t)){msgs.push({role:'user',content:x.prompt||x.q});if(x!==t&&x.a)msgs.push({role:'assistant',content:x.a})}
  let reason='',ended=false,dog,quiet=false;const pat=()=>{clearTimeout(dog);dog=setTimeout(()=>{quiet=true;c.abort()},180000)};
  try{
   pat();
-  const r=await fetch(API+'/chat/completions',{method:'POST',signal:c.signal,headers:{Authorization:'Bearer '+get('key',''),'Content-Type':'application/json','X-Title':'AI Panel'},body:JSON.stringify({model:models[t.ai].id,messages:msgs,stream:true,max_tokens:MAXT,usage:{include:true},provider:{data_collection:'deny'}})});
+  const r=await fetch(API+'/chat/completions',{method:'POST',signal:c.signal,headers:{Authorization:'Bearer '+get('key',''),'Content-Type':'application/json','X-Title':'AI Panel'},body:JSON.stringify({model:use1.id,messages:msgs,stream:true,max_tokens:MAXT,usage:{include:true},provider:{data_collection:'deny'}})});
   if(!r.ok){const d=await r.json().catch(()=>({}));return fin(t,'fail',why(r.status,d.error?.message))}
   const rd=r.body.getReader(),dec=new TextDecoder();let buf='',beat=0;
   out:while(true){const{done,value}=await rd.read();if(done)break;pat();buf+=dec.decode(value,{stream:true});let n;
@@ -120,7 +123,7 @@ function submit(to,q,parent){
 async function api(p,b){
  const[path,id]=p.split('?');
  if(path==='/api/state'){for(const t of T.values())if(live(t)&&t.own!==ME&&Date.now()-(t.beat||0)>20000)fin(t,'fail','頁面關掉時中斷了。');
-  return{ok:true,ready:!!get('key',''),local:true,spent:spent(),cap:get('cap',1),models:{...models},tasks:[...T.values()].map(({a,prompt,beat,err,own,...t})=>({...t,q:t.q.slice(0,80)})).sort((a,b)=>b.t0-a.t0)}}
+  return{ok:true,ready:!!get('key',''),local:true,spent:spent(),cap:get('cap',1),models:Object.fromEntries(Object.keys(PICK).map(k=>[k,use(k)])),tasks:[...T.values()].map(({a,prompt,beat,err,own,...t})=>({...t,q:t.q.slice(0,80)})).sort((a,b)=>b.t0-a.t0)}}
  if(path==='/api/task'&&!b){const t=T.get(id);if(!t)return{ok:false};if(!live(t)&&!t.seen){t.seen=true;keep(t)}return{ok:true,chain:chainOf(t)}}
  if(path==='/api/task'){if(b.text.length>20000)return{ok:false,error:'文字太長，請控制在 20000 字以內。'};const i=submit(b.to,b.text,b.parent);return i?{ok:true,id:i}:{ok:false,error:'上一個回答還沒完成。'}}
  if(path==='/api/stop'){const t=T.get(b.id);if(t)for(const x of T.values())if(live(x)&&(x===t||t.kind==='sum'&&t.group&&x.group===t.group))ctl.get(x.id)?.abort();return{ok:true}}
@@ -128,7 +131,7 @@ async function api(p,b){
  if(path==='/api/setup'){const k=b.key.trim();if(k){if(!/^[\x21-\x7e]{20,300}$/.test(k))return{ok:false,error:'這看起來不像 OpenRouter 的 key。'};
    try{const r=await fetch(API+'/key',{headers:{Authorization:'Bearer '+k}});if(r.status===401)return{ok:false,error:'OpenRouter 說這把 key 不正確，請重新複製一次。'}}catch(e){return{ok:false,error:'連不上 OpenRouter，請檢查網路後再試。'}}
    if(!set('key',k))return{ok:false,error:'這個瀏覽器不能儲存資料，請不要用無痕模式。'}}
-  const c=parseFloat(b.cap);if(c>0&&c<=100)set('cap',c);return{ok:true}}
+  if(b.pick)set('pick',b.pick);const c=parseFloat(b.cap);if(c>0&&c<=100)set('cap',c);return{ok:true}}
 }
 const put=(e,h)=>{if(e.h!==h){e.h=h;e.innerHTML=h}},busy=t=>t.s==='run'||t.s==='wait',who=t=>t.kind==='sum'?'sum':t.ai;
 const head=(a,b)=>put($('h1'),esc(a)+(b?`<span>${esc(b)}</span>`:''));
@@ -145,7 +148,7 @@ function md(src){
   i++}
  flush();return out.join('')}
 function home(){
- const A=S.tasks,run=A.filter(busy).length,fresh=A.filter(t=>!t.seen&&!busy(t));
+ $('#steps').hidden=setting&&S.ready;$('#mods').hidden=!setting;const A=S.tasks,run=A.filter(busy).length,fresh=A.filter(t=>!t.seen&&!busy(t));
  $('#setup').hidden=S.ready&&!setting;$('#cancel').hidden=$('#wipe').hidden=!S.ready;
  if(setting)head('設定。','');
  else if(!S.ready)head('先接上 OpenRouter。','一把 key，四個 AI 都能用。');
@@ -182,9 +185,12 @@ $('#text').addEventListener('input',grow);
 $('#text').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing&&e.keyCode!==229&&matchMedia('(hover:hover)').matches){e.preventDefault();$('#send').requestSubmit()}});
 let sending=false;
 $('#send').addEventListener('submit',async e=>{e.preventDefault();const text=$('#text').value.trim();if(!text||sending)return;sending=true;try{const d=await api('/api/task',view?{text,parent:view}:{text,to:$('#to').value});if(!d.ok){hold=Date.now()+4000;$('#msg').textContent=d.error||'沒有送出，請再試一次。';setTimeout(show,4100);return}$('#text').value='';grow();if(view)view=d.id;await tick();show()}catch(x){$('#msg').textContent='沒有送出，請再試一次。'}finally{sending=false}});
-$('#send').addEventListener('click',e=>{if(e.target.id==='cfg'){setting=true;view=null;$('#cap').value=S.cap;$('#ork').placeholder='不用改就留空';show()}});
+$('#send').addEventListener('click',e=>{if(e.target.id==='cfg'){setting=true;menus();view=null;$('#cap').value=S.cap;$('#ork').placeholder='不用改就留空';show()}});
+function menus(){const p=get('pick',{});$('#mods').innerHTML=Object.keys(PICK).map(k=>{const l=[...(opts[k]||[])];if(p[k]&&!l.some(m=>m.id===p[k].id))l.unshift(p[k]);
+ return`<label>${N[k]} 的模型<select id="m-${k}" aria-label="${N[k]} 的模型"><option value="">自動（${esc(models[k].name)}）</option>${l.map(m=>`<option value="${esc(m.id)}"${p[k]?.id===m.id?' selected':''}>${esc(m.name)}${m.c?`，約 US$${m.c<.001?m.c.toFixed(4):m.c.toFixed(3)} 一題`:''}</option>`).join('')}</select></label>`}).join('')+'<p class="m">花費是粗估，題目長或想得久會更高。「自動」會跟著各家更新，選較新的中價位型號。</p>'}
+const picked=()=>{const o={},old=get('pick',{});for(const k in PICK){const v=$('#m-'+k)?.value;if(v)o[k]=(opts[k]||[]).find(m=>m.id===v)||old[k]}return o};
 $('#cancel').onclick=()=>{setting=false;show()};
-$('#setup').addEventListener('submit',async e=>{e.preventDefault();if(!S.ready&&!$('#ork').value.trim())return;const d=await api('/api/setup',{key:$('#ork').value,cap:$('#cap').value});$('#note').textContent=d.error||'';if(!d.ok)return;$('#ork').value='';setting=false;await tick();show()});
+$('#setup').addEventListener('submit',async e=>{e.preventDefault();if(!S.ready&&!$('#ork').value.trim())return;const d=await api('/api/setup',{key:$('#ork').value,cap:$('#cap').value,...(setting?{pick:picked()}:{})});$('#note').textContent=d.error||'';if(!d.ok)return;$('#ork').value='';setting=false;await tick();show()});
 grow();tick();loadModels().then(tick);setInterval(tick,1000);document.addEventListener('visibilitychange',awake);
 }</script>
 </body>

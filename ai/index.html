@@ -123,7 +123,7 @@ function submit(to,q,parent){
 async function api(p,b){
  const[path,id]=p.split('?');
  if(path==='/api/state'){for(const t of T.values())if(live(t)&&t.own!==ME&&Date.now()-(t.beat||0)>20000)fin(t,'fail','頁面關掉時中斷了。');
-  return{ok:true,ready:!!get('key',''),local:true,spent:spent(),cap:get('cap',1),models:Object.fromEntries(Object.keys(PICK).map(k=>[k,use(k)])),tasks:[...T.values()].map(({a,prompt,beat,err,own,...t})=>({...t,q:t.q.slice(0,80)})).sort((a,b)=>b.t0-a.t0)}}
+  return{ok:true,ready:!!get('key',''),local:true,spent:spent(),cap:get('cap',1),models:Object.fromEntries(Object.keys(PICK).map(k=>[k,use(k)])),tasks:[...T.values()].map(({a,prompt,beat,own,...t})=>({...t,q:t.q.slice(0,80)})).sort((a,b)=>b.t0-a.t0)}}
  if(path==='/api/task'&&!b){const t=T.get(id);if(!t)return{ok:false};if(!live(t)&&!t.seen){t.seen=true;keep(t)}return{ok:true,chain:chainOf(t)}}
  if(path==='/api/task'){if(b.text.length>20000)return{ok:false,error:'文字太長，請控制在 20000 字以內。'};const i=submit(b.to,b.text,b.parent);return i?{ok:true,id:i}:{ok:false,error:'上一個回答還沒完成。'}}
  if(path==='/api/stop'){const t=T.get(b.id);if(t)for(const x of T.values())if(live(x)&&(x===t||t.kind==='sum'&&t.group&&x.group===t.group))ctl.get(x.id)?.abort();return{ok:true}}
@@ -148,15 +148,15 @@ function md(src){
   i++}
  flush();return out.join('')}
 function home(){
- $('#steps').hidden=setting&&S.ready;$('#mods').hidden=!setting;const A=S.tasks,run=A.filter(busy).length,fresh=A.filter(t=>!t.seen&&!busy(t));
+ $('#steps').hidden=setting&&S.ready;$('#mods').hidden=!setting;const A=S.tasks,run=A.filter(busy).length,top={},fresh=A.filter(t=>top[who(t)]?0:top[who(t)]=1).filter(t=>!t.seen&&!busy(t));
  $('#setup').hidden=S.ready&&!setting;$('#cancel').hidden=$('#wipe').hidden=!S.ready;
  if(setting)head('設定。','');
  else if(!S.ready)head('先接上 OpenRouter。','一把 key，四個 AI 都能用。');
  else if(run)head(run+' 個 AI 在工作。','可以先去忙別的。');
- else if(fresh.length)head(fresh.some(t=>t.s==='done')?'做好了。':'有一件沒成功。','點開看看。');
+ else if(fresh.length){const bad=fresh.filter(t=>t.s==='fail'),e=bad.filter(t=>t.kind!=='sum').map(t=>t.err);if(fresh.some(t=>t.s==='done'))head('做好了。',bad.length?bad.length+' 個沒成功，點開看看。':'點開看看。');else if(bad.length)head('沒有成功。',e.length&&e.every(x=>x===e[0])?e[0]:'點開看原因。');else head('已停止。','')}
  else head('想交代什麼？','四個 AI 都在待命。');
  const ids=['claude','gpt','gemini','muse'];if(A.some(t=>t.kind==='sum'))ids.unshift('sum');
- put($('#list'),ids.map(k=>{const t=A.find(x=>who(x)===k);return`<button class="r" data-id="${t?t.id:''}"${t?'':' disabled'}>${ring(t)}<span class="t"><b>${N[k]}</b><span>${t?esc(t.q):esc(S.models[k]?.name||'')}</span></span><span class="s ${t&&!t.seen&&!busy(t)?'hot':''}">${t?L[t.s]:'待命'}</span></button>`}).join(''));
+ put($('#list'),ids.map(k=>{const t=A.find(x=>who(x)===k);return`<button class="r" data-id="${t?t.id:''}"${t?'':' disabled'}>${ring(t)}<span class="t"><b>${N[k]}</b><span>${t?esc(t.s==='fail'&&t.err?t.err:t.q):esc(S.models[k]?.name||'')}</span></span><span class="s ${t&&!t.seen&&!busy(t)?'hot':''}">${t?L[t.s]:'待命'}</span></button>`}).join(''));
  $('#list').hidden=!S.ready||setting;
 }
 async function read(){

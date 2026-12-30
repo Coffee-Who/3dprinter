@@ -200,8 +200,19 @@
         {
           "id": "f3",
           "title": "Formlabs Dashboard",
-          "url": "https://dashboard.formlabs.com/",
-          "pin": 3
+          "url": "https://dashboard.formlabs.com/"
+        },
+        {
+          "id": "fl-uni",
+          "title": "Formlabs 經銷商課程",
+          "url": "https://partneruniversity-formlabs.talentlms.com/",
+          "note": "Partner University"
+        },
+        {
+          "id": "fl-deal",
+          "title": "Formlabs 案件登錄",
+          "url": "https://partners-beta.formlabs.com/registered-deals",
+          "note": "已登錄的案件"
         }
       ]
     },
@@ -271,7 +282,8 @@
         {
           "id": "ai-desk",
           "title": "AI 分派台",
-          "url": "https://claude.ai/artifact/GUt6VV8jjiJa4A7mL3TEPw"
+          "url": "https://claude.ai/artifact/GUt6VV8jjiJa4A7mL3TEPw",
+          "pin": 3
         },
         {
           "id": "claude-tips",
@@ -283,6 +295,12 @@
           "id": "c1778551316753",
           "title": "YT字幕下載",
           "url": "https://downsub.com/?url=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3DjNhLeqXvPKw"
+        },
+        {
+          "id": "ai-vd6s",
+          "title": "YouTube 影片下載",
+          "url": "https://vd6s.me/zh-tw/",
+          "note": "Vd6s，可存 MP4、MP3"
         }
       ]
     },

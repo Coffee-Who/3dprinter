@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>素材庫</title>
+<meta name="claude:search" content="公開圖片與影片的素材庫，列出 Formlabs、SCANOLOGY、Geomagic 等產品的照片、動圖和影片，每一筆都有名稱、用途和注意事項。可以搜尋、依產品和類型篩選，勾選幾個後一次複製網址。淺色縮圖牆，也有深色。">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600;700&family=Noto+Sans+TC:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#E9EDF2;--card:#fff;--well:#DCE3EB;--ink:#17201C;--mut:#4F5B66;--line:#C3CCD7;--acc:#1F4FD8;--soft:#E4EBFC;--warn:#8A4500}
+body.dk{color-scheme:dark;--bg:#121715;--card:#1B2220;--well:#28312E;--ink:#EDF1EE;--mut:#AAB6B0;--line:#46534E;--acc:#3565E3;--soft:#1E2B4D;--warn:#F0A050}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}[hidden]{display:none!important}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 'Barlow','Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif;overflow-wrap:anywhere}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer}a{color:inherit}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.w{max-width:1440px;margin:0 auto;padding:0 28px}
+header.w{padding-top:22px;padding-bottom:6px}
+.top{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+h1{font-size:28px;line-height:1.3}
+.back{margin-left:auto;text-decoration:none;min-height:44px;display:flex;align-items:center;padding:0 14px;border-radius:22px;background:var(--card);font-weight:600}
+.find{position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0 12px}
+.line{display:flex;gap:10px}
+#q{flex:1;height:52px;border:1px solid transparent;border-radius:26px;background:var(--card);padding:0 22px;font-size:17px;outline:0}
+#q:focus{border-color:var(--acc);box-shadow:0 0 0 3px var(--soft)}#q::placeholder{color:var(--mut);opacity:1}
+select{height:52px;border:0;border-radius:26px;background:var(--card);padding:0 16px;max-width:170px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;padding:10px 0 2px}
+.chips button{flex:none;min-height:44px;padding:0 15px;border:0;border-radius:22px;background:none;font-weight:600;color:var(--mut)}
+.chips button:hover{background:var(--well)}
+.chips [aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.chips span{font-weight:400;margin-left:6px}
+#n{color:var(--mut);font-size:15px;padding:4px 0 12px}
+/* 依圖片比例排成一列一列，不裁切 */
+#g{display:flex;flex-wrap:wrap;gap:14px 12px;padding-bottom:110px;list-style:none}
+#g::after{content:'';flex:999 0 300px}
+#g li{position:relative;max-width:460px}
+.im{display:block;width:100%;height:178px;border:0;border-radius:10px;overflow:hidden;background:#fff;position:relative}
+.im img{display:block;width:100%;height:100%;object-fit:contain;transition:transform .2s}
+.im.dark{background:#0b0d0c}
+.im.fill img{object-fit:cover}
+.im:hover img{transform:scale(1.035)}
+.im i{position:absolute;right:8px;bottom:8px;font-style:normal;font-size:13px;font-weight:600;line-height:1;padding:5px 8px;border-radius:5px;background:rgba(12,18,15,.8);color:#fff}
+li b{display:block;font-size:15px;line-height:1.4;font-weight:600;margin-top:7px}
+li small{display:block;font-size:13px;color:var(--mut);line-height:1.5}
+.pick{position:absolute;top:0;left:0;width:44px;height:44px;border:0;background:none;display:grid;place-items:center}
+.pick span{width:24px;height:24px;border-radius:6px;background:rgba(255,255,255,.92);box-shadow:0 0 0 1.500px rgba(30,45,60,.55);display:grid;place-items:center;color:transparent;font-size:16px;line-height:1}
+.pick[aria-pressed=true] span{background:var(--acc);color:#fff;box-shadow:none}
+li:has(.pick[aria-pressed=true]) .im{outline:3px solid var(--acc);outline-offset:2px}
+.none{padding:30px 0}
+#bar{position:fixed;left:50%;translate:-50% 0;bottom:18px;z-index:9;display:flex;align-items:center;gap:8px;max-width:calc(100vw - 24px);padding:8px 8px 8px 20px;border-radius:30px;background:var(--ink);color:var(--bg);font-weight:600;white-space:nowrap;box-shadow:0 8px 26px rgba(15,25,40,.28)}
+#bar button{min-height:44px;border:0;border-radius:22px;padding:0 16px;background:none;font-weight:600;color:inherit}#bar .go{background:var(--acc);color:#fff}
+dialog{margin:auto;width:min(1000px,calc(100vw - 24px));max-height:calc(100dvh - 24px);border:0;border-radius:16px;background:var(--card);color:var(--ink);overflow:auto}
+dialog::backdrop{background:rgba(8,14,20,.66)}
+#big{display:grid;place-items:center;background:#0b0d0c;min-height:240px}#big.lt{background:#fff}
+#big img,#big video{display:block;max-width:100%;max-height:58dvh}#big img.sm{width:min(480px,100%)}
+.info{padding:20px 24px 22px}.info h2{font-size:22px;line-height:1.35}
+.info p{color:var(--mut);font-size:15px}.info .nt{color:var(--warn);font-weight:600}
+.act{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.btn{min-height:46px;padding:0 18px;border-radius:23px;border:1px solid var(--line);background:none;font-weight:600;text-decoration:none;display:inline-flex;align-items:center}
+.btn.p{background:var(--acc);border-color:var(--acc);color:#fff}.act .r{margin-left:auto}
+#t{position:fixed;left:50%;translate:-50% 0;bottom:92px;z-index:20;background:var(--ink);color:var(--bg);border-radius:8px;padding:10px 18px;font-weight:600}
+@media(max-width:700px){.w{padding:0 14px}h1{font-size:24px}.line{flex-wrap:wrap}#q{flex:1 0 100%}select{flex:1;height:46px;max-width:none}.chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}#g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 10px}#g::after{display:none}.im{height:122px}#g li{max-width:none}li b{font-size:14px}.info{padding:16px}.act .r{margin-left:0}#bar{padding-left:14px;gap:2px}#bar button{padding:0 12px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="w"><div class="top"><h1>素材庫</h1><a class="back" href="https://coffee-who.github.io/3dprinter/portal/tab-home.html">回入口</a></div></header>
+<div class="find"><div class="w">
+<div class="line"><input id="q" type="search" placeholder="例：Fuse X1 影片、齒輪、Logo" aria-label="搜尋素材" autocomplete="off"><select id="ty" aria-label="圖片或影片"><option value="">圖片和影片</option><option>圖片</option><option>動圖</option><option>影片</option></select><select id="kd" aria-label="用途"><option value="">全部用途</option></select></div>
+<div class="chips" id="pr" role="group" aria-label="產品"></div>
+</div></div>
+<main class="w"><p id="n" role="status">讀取素材中</p><ul id="g"></ul></main>
+<div id="bar" hidden><span id="cnt"></span><button class="go" id="cp">複製給 Claude</button><button id="clr">清除</button></div>
+<dialog id="d" aria-labelledby="dh"><div id="big"></div><div class="info"><h2 id="dh"></h2><p id="dm"></p><p class="nt" id="dn"></p>
+<div class="act"><button class="btn p" id="du">複製網址</button><a class="btn" id="do" target="_blank" rel="noopener">開原檔</a><button class="btn" id="dp"></button><button class="btn" id="prev">上一個</button><button class="btn" id="next">下一個</button><button class="btn r" id="dx">關閉</button></div></div></dialog>
+<div id="t" role="status" hidden></div>
+<script>
+{
+const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
+let all=[],hit=[],prod='',cur=0,tt;const sel=new Set();
+try{if(localStorage.getItem('sw_theme_v9')==='dark')document.body.classList.add('dk')}catch{}
+const len=x=>x.type==='影片'?`${Math.floor(x.sec/60)}:${String(Math.round(x.sec%60)).padStart(2,'0')}`:x.type==='動圖'?'動圖':'';
+const toast=m=>{$('t').textContent=m;$('t').hidden=false;clearTimeout(tt);tt=setTimeout(()=>$('t').hidden=true,2600)};
+async function copy(s,m){try{await navigator.clipboard.writeText(s);toast(m)}catch{const a=document.createElement('textarea');a.value=s;($('d').open?$('d'):document.body).append(a);a.select();const ok=document.execCommand('copy');a.remove();toast(ok?m:'這個瀏覽器不能複製，請用「開原檔」')}}
+const words=()=>$('q').value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+const text=x=>[x.id,x.product,x.kind,x.title,x.type,...x.tags,x.note,x.path.split('/').pop()].join(' ').toLowerCase();
+function render(){
+  const w=words(),ty=$('ty').value,kd=$('kd').value;
+  const base=all.filter(x=>(!ty||x.type===ty)&&(!kd||x.kind===kd)&&w.every(k=>x.k.includes(k)));
+  hit=base.filter(x=>!prod||x.product===prod);
+  const c={};base.forEach(x=>c[x.product]=(c[x.product]||0)+1);
+  $('pr').innerHTML=['',...new Set(all.map(x=>x.product))].map(p=>`<button data-p="${esc(p)}" aria-pressed="${p===prod}">${esc(p||'全部')}<span>${p?c[p]||0:base.length}</span></button>`).join('');
+  $('n').textContent=`${hit.length} 個素材`;
+  $('g').innerHTML=hit.map((x,i)=>{const [a,b]=x.size.split('×'),r=Math.min(2.2,Math.max(.72,a/b)),l=len(x);
+    return `<li style="flex:${r} 1 ${Math.round(r*(innerWidth<=700?128:178))}px"><button class="im${x.dark?' dark':''}${x.white?'':' fill'}" data-i="${i}" aria-label="${esc(x.product+' '+x.title)}"><img loading="lazy" src="t/${x.id}.webp" alt="">${l?`<i>${l}</i>`:''}</button><button class="pick" data-s="${x.id}" aria-pressed="${sel.has(x.id)}" aria-label="選取 ${esc(x.title)}"><span>✓</span></button><b>${esc(x.title)}</b><small>${esc(x.product)}，${esc(x.kind)}</small></li>`}).join('')||'<li class="none">找不到符合的素材。換個關鍵字，或把產品和用途改回全部。</li>';
+}
+function bar(){$('bar').hidden=!sel.size;$('cnt').textContent=`已選 ${sel.size} 個`}
+function pick(id){sel.has(id)?sel.delete(id):sel.add(id);bar();document.querySelectorAll('[data-s]').forEach(b=>b.setAttribute('aria-pressed',sel.has(b.dataset.s)))}
+function show(i){
+  cur=(i+hit.length)%hit.length;const x=hit[cur],B=$('big');B.innerHTML='';B.className=x.dark||x.type==='影片'?'':'lt';
+  const thumb=()=>{const m=new Image();m.className='sm';m.src=`t/${x.id}.webp`;m.alt=x.title;B.replaceChildren(m)};
+  const e=document.createElement(x.type==='影片'?'video':'img');
+  if(x.type==='影片'){e.controls=e.muted=e.loop=e.autoplay=e.playsInline=true;e.poster=`t/${x.id}.webp`}else{e.alt=x.title}
+  e.onerror=thumb;e.src=x.url;B.append(e);
+  $('dh').textContent=x.title;$('dm').textContent=[x.id,x.product,x.kind,x.tags.join('、'),x.type+' '+x.size,x.kb>1024?(x.kb/1024).toFixed(1)+' MB':x.kb+' KB'].filter(Boolean).join('，');
+  $('dn').textContent=x.note?'注意：'+x.note:'';$('do').href=x.url;$('dp').textContent=sel.has(x.id)?'取消選取':'選取';
+  if(!$('d').open)$('d').showModal();
+}
+$('g').onclick=e=>{const s=e.target.closest('[data-s]'),i=e.target.closest('[data-i]');if(s)pick(s.dataset.s);else if(i)show(+i.dataset.i)};
+$('pr').onclick=e=>{const b=e.target.closest('[data-p]');if(b){prod=b.dataset.p;render()}};
+$('q').oninput=$('ty').onchange=$('kd').onchange=render;
+$('du').onclick=()=>copy(hit[cur].url,'已複製網址');
+$('dp').onclick=()=>{pick(hit[cur].id);$('dp').textContent=sel.has(hit[cur].id)?'取消選取':'選取'};
+$('prev').onclick=()=>show(cur-1);$('next').onclick=()=>show(cur+1);$('dx').onclick=()=>$('d').close();
+$('d').onclose=()=>$('big').innerHTML='';$('d').onclick=e=>{if(e.target===$('d'))$('d').close()};
+$('d').onkeydown=e=>{if(e.target.tagName==='VIDEO')return;if(e.key==='ArrowLeft')show(cur-1);if(e.key==='ArrowRight')show(cur+1)};
+$('clr').onclick=()=>{sel.clear();bar();render()};
+$('cp').onclick=()=>copy('請用這些素材：\n'+all.filter(x=>sel.has(x.id)).map(x=>`- ${x.id} ${x.product}，${x.title}（${x.type}，${x.size}${x.note?'，注意：'+x.note:''}）\n  ${x.url}`).join('\n'),`已複製 ${sel.size} 個素材，貼給 Claude 就能用`);
+fetch('catalog.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{
+  all=j.items.map(x=>({...x,k:text(x)}));$('kd').insertAdjacentHTML('beforeend',[...new Set(all.map(x=>x.kind))].map(k=>`<option>${esc(k)}</option>`).join(''));render();
+}).catch(()=>$('n').textContent='讀不到素材目錄。請確認網路後重新整理。');
+}
+</script>
+</body>
+</html>

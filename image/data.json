@@ -203,6 +203,12 @@
           "url": "https://dashboard.formlabs.com/"
         },
         {
+          "id": "fl-partner",
+          "title": "Formlabs 經銷商入口",
+          "url": "https://partners.formlabs.com/s/",
+          "note": "Partner Portal"
+        },
+        {
           "id": "fl-uni",
           "title": "Formlabs 經銷商課程",
           "url": "https://partneruniversity-formlabs.talentlms.com/",

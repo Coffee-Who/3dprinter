@@ -318,6 +318,23 @@ body{padding-bottom:84px}body.kb{padding-bottom:0}
 .wide .col{gap:8px}
 @media(prefers-reduced-motion:reduce){.fold .fx,.clogo{transition:none}}
 
+/* 時間與天氣並排；左右分類同高、縮小一級 */
+#now{display:flex;align-items:center;gap:16px;max-width:none}
+#nowT{font-size:34px}#nowD{margin-top:5px;font-size:14px;white-space:nowrap}
+#wx{margin:0;padding-left:16px;border-left:1px solid color-mix(in srgb,var(--t2) 28%,transparent);border-radius:0;gap:0 6px}
+#wx .ico{width:22px;height:22px}#wx b{font-size:18px}#wxS{font-size:14px;white-space:nowrap}#wxM{font-size:13px;line-height:1.45;white-space:nowrap}
+[data-layout=d] .fold{min-height:54px;font-size:16px;gap:10px;border-radius:15px}.fold em{font-size:15px}
+.fold .fx,.clogo{width:38px;height:38px;border-radius:11px}.clogo img{width:28px;height:28px}
+[data-layout=d] .links .row a{font-size:15px;min-height:44px}[data-layout=d] .links .row small{font-size:13px}
+.wide #cols{grid-template-rows:94px 1fr}
+.wide #now{grid-row:1;align-self:start;padding:6px 4px 0}
+.wide .allbar{grid-row:1;align-self:end;padding-bottom:12px}
+.wide .col:first-child,.wide .col:last-child{grid-row:2}
+.wide .col{gap:6px}.wide[data-layout=d] #pad{grid-row:1/3}
+@media(min-width:821px) and (max-width:960px){#now{position:static;padding:10px 4px 0}}
+@media(min-width:961px) and (max-width:1519px){#now{display:block}#wx{margin-top:12px;padding:0;border:0}}
+@media(max-width:820px){#now{gap:14px}#nowT{font-size:30px}#wx{margin:0;padding-left:14px}}
+
 /* ── 知識庫頁面樣式 ── */
 .kb-wrap{padding:0 20px 60px;max-width:760px;margin:0 auto}
 .kb-hero{text-align:center;padding:40px 0 24px}
@@ -713,7 +730,7 @@ const fxRest=e=>{const f=FX[e.dataset.fx];for(const a of fxAnims(e)){a.pause();a
 const fxPlay=e=>{if(!calm.matches)fxAnims(e).forEach(a=>a.play())};
 function fxMount(root){
   root.querySelectorAll('.fx').forEach(e=>{
-    if(e.shadowRoot)return;const k=e.dataset.fx,f=FX[k],size=e.dataset.size||36;
+    if(e.shadowRoot)return;const k=e.dataset.fx,f=FX[k],size=e.dataset.size||30;
     e.attachShadow({mode:'open'}).innerHTML=`<style>*,*::before,*::after{box-sizing:border-box}${f.c.replace(/@media[^{]+\{[^}]*\}\s*\}/,'')}</style><span class="um-${k}" style="--size:${size}px;--color:currentColor;--period:${f.s}s">${f.p.map(p=>`<span class="${p}"></span>`).join('')}</span>`;
     fxRest(e);const host=e.closest('button');if(!host)return;
     host.addEventListener('pointerenter',()=>fxPlay(e));host.addEventListener('focus',()=>host.matches(':focus-visible')&&fxPlay(e));
@@ -1292,7 +1309,7 @@ function paint(){
   const [ico,txt]=read(L[0].s||''),day24=L.slice(0,24).map(h=>h.c),wet=L.slice(0,12).find(h=>h.r>=.2);
   $('wxI').innerHTML=W[ico];$('wxC').textContent=Math.round(L[0].c)+'°';$('wxS').textContent=txt;
   const rain=!wet?'12 小時內預報無雨':wet===L[0]?'正在下雨，記得帶傘':`${new Date(wet.t).getHours()} 點左右可能下雨`;
-$('wxM').innerHTML=`<span>台中 ${Math.round(Math.min(...day24))} 到 ${Math.round(Math.max(...day24))}°</span><span>${rain}${window.PORTAL_PREVIEW?'（示範）':''}</span>`;
+$('wxM').innerHTML=`<span>台中 ${Math.round(Math.min(...day24))} 到 ${Math.round(Math.max(...day24))}°${window.PORTAL_PREVIEW?'（示範）':''}</span><span>${rain}</span>`;
 }
 async function pull(){
   if(window.PORTAL_PREVIEW){wx={list:(window.WX_DEMO||[]).map((h,i)=>({t:Math.floor(Date.now()/36e5)*36e5+i*36e5,c:h[0],s:h[1],r:h[2]}))};return paint()}

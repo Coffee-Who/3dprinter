@@ -14,7 +14,7 @@
     "volume_ml": null,
     "time_left": "-",
     "last_pinged": "2026-03-18T04:26:59.914487-04:00",
-    "updated_at": "2026-12-30T03:19:24Z",
+    "updated_at": "2026-12-30T07:01:05Z",
     "last_completed_print": {
       "guid": "7bd7c604-a011-4eba-a73a-a5a9374b0292",
       "material": "Flexible 80A V1",
@@ -47,8 +47,8 @@
     "layer_total": 0,
     "volume_ml": null,
     "time_left": "-",
-    "last_pinged": "2026-12-29T22:16:49.584636-05:00",
-    "updated_at": "2026-12-30T03:19:24Z",
+    "last_pinged": "2026-12-30T01:58:30.359323-05:00",
+    "updated_at": "2026-12-30T07:01:05Z",
     "last_completed_print": {
       "guid": "a7617cf4-5a66-4206-b32b-5bb82cc9e7f7",
       "material": "Rigid 10K V1.1",
@@ -71,8 +71,8 @@
     "layer_total": 0,
     "volume_ml": null,
     "time_left": "-",
-    "last_pinged": "2026-12-29T22:16:43.081153-05:00",
-    "updated_at": "2026-12-30T03:19:24Z",
+    "last_pinged": "2026-12-30T01:58:23.984097-05:00",
+    "updated_at": "2026-12-30T07:01:05Z",
     "last_completed_print": {
       "guid": "0c096c5d-c396-4cab-9500-7a3bff40f84b",
       "material": "Nylon 12",
@@ -85,8 +85,8 @@
     "serial": "Form4L-JasperGosling",
     "alias": "JasperGosling",
     "machine_type": "FRML-4-0",
-    "status": "PRINTING",
-    "print_name": "九如-1",
+    "status": "IDLE",
+    "print_name": "",
     "material": "FLGPWH05",
     "material_level": 30.0,
     "cartridges": [
@@ -100,27 +100,27 @@
         "is_empty": false
       }
     ],
-    "progress": 19.0,
-    "layer_now": 102,
-    "layer_total": 536,
-    "volume_ml": 16.672923337053597,
-    "time_left": "1h 23m",
-    "last_pinged": "2026-12-29T22:16:39.773047-05:00",
-    "updated_at": "2026-12-30T03:19:24Z",
+    "progress": 0,
+    "layer_now": 0,
+    "layer_total": 0,
+    "volume_ml": null,
+    "time_left": "-",
+    "last_pinged": "2026-12-30T01:58:19.186105-05:00",
+    "updated_at": "2026-12-30T07:01:05Z",
     "last_completed_print": {
-      "guid": "765c7f50-f26c-4606-a344-820fa8d80013",
+      "guid": "e84f5ab6-897c-46df-8c08-ca85de6158cd",
       "material": "White V5",
-      "volume_ml": 46.493687241215596,
+      "volume_ml": 16.672923337053597,
       "status": "FINISHED",
-      "finished": "2026-12-29T21:31:44.398862-05:00"
+      "finished": "2026-12-29T23:38:12.768000-05:00"
     }
   },
   {
     "serial": "Form4-AluminumBowfin",
     "alias": "AluminumBowfin",
     "machine_type": "FORM-4-0",
-    "status": "PRINTING",
-    "print_name": "達理精控-工程測試-Clear精度測試",
+    "status": "IDLE",
+    "print_name": "",
     "material": "FLGPCL05",
     "material_level": 20.0,
     "cartridges": [
@@ -134,19 +134,19 @@
         "is_empty": false
       }
     ],
-    "progress": 0.0,
+    "progress": 0,
     "layer_now": 0,
-    "layer_total": 193,
-    "volume_ml": 2.7937983930782493,
-    "time_left": "31m",
-    "last_pinged": "2026-12-29T22:16:55.613329-05:00",
-    "updated_at": "2026-12-30T03:19:24Z",
+    "layer_total": 0,
+    "volume_ml": null,
+    "time_left": "-",
+    "last_pinged": "2026-12-30T01:58:17.464188-05:00",
+    "updated_at": "2026-12-30T07:01:05Z",
     "last_completed_print": {
-      "guid": "27c2f78f-9020-4cba-8044-e21e3f2200a0",
-      "material": "Tough 2000 V2",
-      "volume_ml": 13.06775807740202,
+      "guid": "67976524-2d5d-44f7-987d-3731a6fd48c3",
+      "material": "Clear V5",
+      "volume_ml": 2.7937983930782493,
       "status": "FINISHED",
-      "finished": "2026-12-21T23:01:36.946000-05:00"
+      "finished": "2026-12-29T22:49:06.651000-05:00"
     }
   },
   {
@@ -182,8 +182,8 @@
     "layer_total": 0,
     "volume_ml": null,
     "time_left": "-",
-    "last_pinged": "2026-12-29T22:16:51.900764-05:00",
-    "updated_at": "2026-12-30T03:19:24Z",
+    "last_pinged": "2026-12-30T01:58:32.865754-05:00",
+    "updated_at": "2026-12-30T07:01:05Z",
     "last_completed_print": {
       "guid": "b4648a3e-620c-42a3-93b2-d3492a057239",
       "material": "Black V5",
@@ -199,25 +199,25 @@
     "status": "PRINTING",
     "print_name": "20260728",
     "material": "FLRGWH01",
-    "material_level": 99.9,
+    "material_level": 92.2,
     "cartridges": [
       {
         "slot": "SINGLE",
         "material": "FLRGWH01",
         "initial_ml": 1000.0,
-        "dispensed_ml": 1.3,
-        "remaining_ml": 998.7,
-        "remaining_pct": 99.9,
+        "dispensed_ml": 78.5,
+        "remaining_ml": 921.5,
+        "remaining_pct": 92.2,
         "is_empty": false
       }
     ],
-    "progress": 0.1,
-    "layer_now": 1,
+    "progress": 14.4,
+    "layer_now": 264,
     "layer_total": 1839,
     "volume_ml": 452.7258622940727,
-    "time_left": "17h 17m",
-    "last_pinged": "2026-12-29T22:17:01.145099-05:00",
-    "updated_at": "2026-12-30T03:19:24Z",
+    "time_left": "13h 29m",
+    "last_pinged": "2026-12-30T01:58:25.643641-05:00",
+    "updated_at": "2026-12-30T07:01:05Z",
     "last_completed_print": {
       "guid": "1212508d-b699-4df4-bb84-2896b505f8ae",
       "material": "Rigid 4000 V1",

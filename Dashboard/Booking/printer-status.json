@@ -14,7 +14,7 @@
     "volume_ml": null,
     "time_left": "-",
     "last_pinged": "2026-03-18T04:26:59.914487-04:00",
-    "updated_at": "2026-12-30T02:44:52Z",
+    "updated_at": "2026-12-30T02:56:19Z",
     "last_completed_print": {
       "guid": "7bd7c604-a011-4eba-a73a-a5a9374b0292",
       "material": "Flexible 80A V1",
@@ -47,8 +47,8 @@
     "layer_total": 0,
     "volume_ml": null,
     "time_left": "-",
-    "last_pinged": "2026-12-29T21:42:03.682337-05:00",
-    "updated_at": "2026-12-30T02:44:52Z",
+    "last_pinged": "2026-12-29T21:53:25.471422-05:00",
+    "updated_at": "2026-12-30T02:56:19Z",
     "last_completed_print": {
       "guid": "a7617cf4-5a66-4206-b32b-5bb82cc9e7f7",
       "material": "Rigid 10K V1.1",
@@ -71,8 +71,8 @@
     "layer_total": 0,
     "volume_ml": null,
     "time_left": "-",
-    "last_pinged": "2026-12-29T21:42:17.809412-05:00",
-    "updated_at": "2026-12-30T02:44:52Z",
+    "last_pinged": "2026-12-29T21:53:18.169581-05:00",
+    "updated_at": "2026-12-30T02:56:19Z",
     "last_completed_print": {
       "guid": "0c096c5d-c396-4cab-9500-7a3bff40f84b",
       "material": "Nylon 12",
@@ -100,13 +100,13 @@
         "is_empty": false
       }
     ],
-    "progress": 0.2,
-    "layer_now": 1,
+    "progress": 1.5,
+    "layer_now": 8,
     "layer_total": 536,
     "volume_ml": 16.672923337053597,
-    "time_left": "1h 56m",
-    "last_pinged": "2026-12-29T21:42:16.780855-05:00",
-    "updated_at": "2026-12-30T02:44:52Z",
+    "time_left": "1h 46m",
+    "last_pinged": "2026-12-29T21:53:28.524808-05:00",
+    "updated_at": "2026-12-30T02:56:19Z",
     "last_completed_print": {
       "guid": "765c7f50-f26c-4606-a344-820fa8d80013",
       "material": "White V5",
@@ -139,8 +139,8 @@
     "layer_total": 0,
     "volume_ml": null,
     "time_left": "-",
-    "last_pinged": "2026-12-29T21:42:19.446965-05:00",
-    "updated_at": "2026-12-30T02:44:52Z",
+    "last_pinged": "2026-12-29T21:53:25.129570-05:00",
+    "updated_at": "2026-12-30T02:56:19Z",
     "last_completed_print": {
       "guid": "27c2f78f-9020-4cba-8044-e21e3f2200a0",
       "material": "Tough 2000 V2",
@@ -182,8 +182,8 @@
     "layer_total": 0,
     "volume_ml": null,
     "time_left": "-",
-    "last_pinged": "2026-12-29T21:42:12.388006-05:00",
-    "updated_at": "2026-12-30T02:44:52Z",
+    "last_pinged": "2026-12-29T21:53:17.584175-05:00",
+    "updated_at": "2026-12-30T02:56:19Z",
     "last_completed_print": {
       "guid": "b4648a3e-620c-42a3-93b2-d3492a057239",
       "material": "Black V5",
@@ -198,26 +198,16 @@
     "machine_type": "FORM-3-2",
     "status": "IDLE",
     "print_name": "",
-    "material": "FLRGWH01",
-    "material_level": -3.8,
-    "cartridges": [
-      {
-        "slot": "SINGLE",
-        "material": "FLRGWH01",
-        "initial_ml": 1000.0,
-        "dispensed_ml": 1038.2,
-        "remaining_ml": -38.2,
-        "remaining_pct": -3.8,
-        "is_empty": false
-      }
-    ],
+    "material": "",
+    "material_level": null,
+    "cartridges": [],
     "progress": 0,
     "layer_now": 0,
     "layer_total": 0,
     "volume_ml": null,
     "time_left": "-",
-    "last_pinged": "2026-12-29T21:42:14.747696-05:00",
-    "updated_at": "2026-12-30T02:44:52Z",
+    "last_pinged": "2026-12-29T21:53:27.981971-05:00",
+    "updated_at": "2026-12-30T02:56:19Z",
     "last_completed_print": {
       "guid": "1212508d-b699-4df4-bb84-2896b505f8ae",
       "material": "Rigid 4000 V1",

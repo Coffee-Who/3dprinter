@@ -14,7 +14,7 @@
     "volume_ml": null,
     "time_left": "-",
     "last_pinged": "2026-03-18T04:26:59.914487-04:00",
-    "updated_at": "2026-12-31T16:26:01Z",
+    "updated_at": "2026-12-31T22:01:49Z",
     "last_completed_print": {
       "guid": "7bd7c604-a011-4eba-a73a-a5a9374b0292",
       "material": "Flexible 80A V1",
@@ -48,7 +48,7 @@
     "volume_ml": null,
     "time_left": "-",
     "last_pinged": "2026-12-31T08:59:56.394246-05:00",
-    "updated_at": "2026-12-31T16:26:01Z",
+    "updated_at": "2026-12-31T22:01:49Z",
     "last_completed_print": {
       "guid": "a7617cf4-5a66-4206-b32b-5bb82cc9e7f7",
       "material": "Rigid 10K V1.1",
@@ -72,7 +72,7 @@
     "volume_ml": null,
     "time_left": "-",
     "last_pinged": "2026-12-31T06:59:59.297466-05:00",
-    "updated_at": "2026-12-31T16:26:01Z",
+    "updated_at": "2026-12-31T22:01:49Z",
     "last_completed_print": {
       "guid": "0c096c5d-c396-4cab-9500-7a3bff40f84b",
       "material": "Nylon 12",
@@ -106,7 +106,7 @@
     "volume_ml": null,
     "time_left": "-",
     "last_pinged": "2026-12-31T06:59:45.187179-05:00",
-    "updated_at": "2026-12-31T16:26:01Z",
+    "updated_at": "2026-12-31T22:01:49Z",
     "last_completed_print": {
       "guid": "e84f5ab6-897c-46df-8c08-ca85de6158cd",
       "material": "White V5",
@@ -140,7 +140,7 @@
     "volume_ml": null,
     "time_left": "-",
     "last_pinged": "2026-12-31T08:59:43.099130-05:00",
-    "updated_at": "2026-12-31T16:26:01Z",
+    "updated_at": "2026-12-31T22:01:49Z",
     "last_completed_print": {
       "guid": "67976524-2d5d-44f7-987d-3731a6fd48c3",
       "material": "Clear V5",
@@ -183,7 +183,7 @@
     "volume_ml": null,
     "time_left": "-",
     "last_pinged": "2026-12-31T08:59:56.322933-05:00",
-    "updated_at": "2026-12-31T16:26:01Z",
+    "updated_at": "2026-12-31T22:01:49Z",
     "last_completed_print": {
       "guid": "b4648a3e-620c-42a3-93b2-d3492a057239",
       "material": "Black V5",
@@ -217,7 +217,7 @@
     "volume_ml": null,
     "time_left": "-",
     "last_pinged": "2026-12-31T08:29:39.261360-05:00",
-    "updated_at": "2026-12-31T16:26:01Z",
+    "updated_at": "2026-12-31T22:01:49Z",
     "last_completed_print": {
       "guid": "436c9cd2-597f-402f-91a8-13dac366fbc1",
       "material": "Rigid 4000 V1",
